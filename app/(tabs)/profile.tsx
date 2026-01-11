@@ -1,6 +1,6 @@
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/Colors';
-import { Booth, MOCK_BOOTHS, MOCK_PHOTOCARDS, MOCK_USER_BADGE, Photocard, UserBadge } from '@/constants/MockData';
+import { IconSymbol } from '../../components/ui/icon-symbol';
+import { Colors } from '../../constants/Colors';
+import { Booth, MOCK_BOOTHS, MOCK_PHOTOCARDS, MOCK_USER_BADGE, Photocard, UserBadge } from '../../constants/MockData';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import {

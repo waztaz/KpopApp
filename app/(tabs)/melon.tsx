@@ -1,10 +1,10 @@
+import { useRouter } from 'expo-router';
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MelonTicker } from '../../components/MelonTicker';
 import { IconSymbol } from '../../components/ui/icon-symbol';
 import { Colors } from '../../constants/Colors';
 import { Circle, MOCK_CIRCLES } from '../../constants/MockData';
-import { useRouter } from 'expo-router';
-import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 function CircleCard({ circle, onPress }: { circle: Circle; onPress: () => void }) {
     return (

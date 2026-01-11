@@ -1,6 +1,6 @@
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/Colors';
-import { MOCK_TICKET_SALES, TicketSale, SniperSettings } from '@/constants/MockData';
+import { IconSymbol } from '../../components/ui/icon-symbol';
+import { Colors } from '../../constants/Colors';
+import { MOCK_TICKET_SALES, TicketSale, SniperSettings } from '../../constants/MockData';
 import { useState, useEffect, useRef } from 'react';
 import {
     StyleSheet,

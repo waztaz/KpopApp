@@ -1,4 +1,4 @@
-import { MatchCriteria, UserProfile } from '@/constants/MockData';
+import { MatchCriteria, UserProfile } from '../constants/MockData';
 
 /**
  * Calculate match score between two user profiles

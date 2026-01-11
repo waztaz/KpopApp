@@ -1,6 +1,6 @@
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/Colors';
-import { MOCK_CIRCLES, MOCK_MESSAGES } from '@/constants/MockData';
+import { IconSymbol } from '../../components/ui/icon-symbol';
+import { Colors } from '../../constants/Colors';
+import { MOCK_CIRCLES, MOCK_MESSAGES } from '../../constants/MockData';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { FlatList, Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

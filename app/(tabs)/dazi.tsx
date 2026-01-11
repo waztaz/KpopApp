@@ -1,7 +1,7 @@
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/Colors';
-import { MOCK_PROFILES, UserProfile } from '@/constants/MockData';
-import { findMatches } from '@/utils/matching';
+import { IconSymbol } from '../../components/ui/icon-symbol';
+import { Colors } from '../../constants/Colors';
+import { MOCK_PROFILES, UserProfile } from '../../constants/MockData';
+import { findMatches } from '../../utils/matching';
 import { useState, useEffect } from 'react';
 import {
     StyleSheet,

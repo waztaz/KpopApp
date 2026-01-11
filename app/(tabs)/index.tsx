@@ -1,6 +1,6 @@
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/Colors';
-import { MOCK_NEWS, MOCK_STORIES, Story } from '@/constants/MockData';
+import { IconSymbol } from '../../components/ui/icon-symbol';
+import { Colors } from '../../constants/Colors';
+import { MOCK_NEWS, MOCK_STORIES, Story } from '../../constants/MockData';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
