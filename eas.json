@@ -27,6 +27,19 @@
         "NODE_ENV": "production"
       }
     },
+    "preview-simulator": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "buildConfiguration": "Release"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
     "production": {
       "distribution": "store",
       "ios": {
@@ -43,7 +56,7 @@
   "submit": {
     "production": {
       "ios": {
-        "ascAppId": "6757656021"
+        "ascAppId": "6757656716"
       },
       "android": {
         "serviceAccountKeyPath": "./path/to/api-key.json",
