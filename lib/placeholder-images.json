@@ -1,0 +1,94 @@
+{
+    "placeholderImages": [
+        {
+            "id": "hybe-insight",
+            "description": "Exterior view of the HYBE Insight building",
+            "imageUrl": "https://images.unsplash.com/photo-1619218070141-bcfeb8b93074?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3Njk3MjczNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "modern building"
+        },
+        {
+            "id": "olive-young-myeongdong",
+            "description": "Brightly lit interior of an Olive Young store in Myeongdong",
+            "imageUrl": "https://images.unsplash.com/photo-1567585902972-53bd0b897bf3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3NtZXRpY3MlMjBzdG9yZXxlbnwwfHx8fDE3Njk3MzIyNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "cosmetics store"
+        },
+        {
+            "id": "music-korea",
+            "description": "Shelves full of K-Pop albums at Music Korea",
+            "imageUrl": "https://images.unsplash.com/photo-1649756993114-c47e4440b7f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGFsYnVtc3xlbnwwfHx8fDE3Njk3MzIyNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "music albums"
+        },
+        {
+            "id": "onion-cafe",
+            "description": "Industrial chic interior of Cafe Onion Anguk",
+            "imageUrl": "https://images.unsplash.com/photo-1588253137728-1e4dd0fe9a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY5NzIyNTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "cafe interior"
+        },
+        {
+            "id": "banobagi-dermatology",
+            "description": "Clean and modern reception area of a dermatology clinic",
+            "imageUrl": "https://images.unsplash.com/photo-1631507623442-fee09e89c6a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGluaWMlMjByZWNlcHRpb258ZW58MHx8fHwxNzY5NjI2NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "clinic reception"
+        },
+        {
+            "id": "kpop-news-1",
+            "description": "K-Pop group performing on stage with confetti",
+            "imageUrl": "https://images.unsplash.com/photo-1696569083014-ea89faf5c7ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrcG9wJTIwY29uY2VydHxlbnwwfHx8fDE3Njk3MzIyNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "kpop concert"
+        },
+        {
+            "id": "kpop-news-2",
+            "description": "Closeup of a K-Pop idol smiling",
+            "imageUrl": "https://images.unsplash.com/photo-1610131914242-9e1642e441fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwb3AlMjBzdGFyfGVufDB8fHx8MTc2OTYzNDcyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "pop star"
+        },
+        {
+            "id": "kpop-news-3",
+            "description": "A popular K-Pop group strikes a pose on a vibrant, futuristic stage.",
+            "imageUrl": "https://images.unsplash.com/photo-1599423300932-a5311c6c4491?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxrJTIwcG9wJTIwZ3JvdXB8ZW58MHx8fHwxNzcwMjQwODg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "kpop group"
+        },
+        {
+            "id": "kpop-news-4",
+            "description": "An energetic crowd of fans waves light sticks at a packed K-Pop concert.",
+            "imageUrl": "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYW5zJTIwY2hlZXJpbmd8ZW58MHx8fHwxNzcwMjQwODg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "fans cheering"
+        },
+        {
+            "id": "kpop-news-5",
+            "description": "Fans at a concert at night",
+            "imageUrl": "https://images.unsplash.com/photo-1540039239322-9293d5163008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYW5zJTIwY29uY2VydCUyMG5pZ2h0fGVufDB8fHx8MTc3MDI0MjI2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "fans concert"
+        },
+        {
+            "id": "kbeauty-trend-1",
+            "description": "A flat-lay of various K-Beauty products",
+            "imageUrl": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiZWF1dHklMjBwcm9kdWN0c3xlbnwwfHx8fDE3Njk2MjkyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "beauty products"
+        },
+        {
+            "id": "kbeauty-trend-2",
+            "description": "Model with glass skin look",
+            "imageUrl": "https://images.unsplash.com/photo-1555820585-c5ae44394b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxza2luY2FyZSUyMG1vZGVsfGVufDB8fHx8MTc2OTczMjI1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "skincare model"
+        },
+        {
+            "id": "kbeauty-trend-3",
+            "description": "A vibrant and colorful makeup palette with various shades.",
+            "imageUrl": "https://images.unsplash.com/photo-1583244248880-36e609f08558?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWtldXAlMjBwYWxldHRlfGVufDB8fHx8MTc3MDI0MDg4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "makeup palette"
+        },
+        {
+            "id": "kbeauty-trend-4",
+            "description": "A close-up of a model's face, showcasing a radiant, 'glowing skin' look.",
+            "imageUrl": "https://images.unsplash.com/photo-1611782352253-b09a4b373e5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnbG93aW5nJTIwc2tpbnxlbnwwfHx8fDE3NzAyNDA4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "glowing skin"
+        },
+        {
+            "id": "kbeauty-trend-5",
+            "description": "Serum bottle with dropper",
+            "imageUrl": "https://images.unsplash.com/photo-1629198725830-a1a73d3a8a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzZXJ1bSUyMGJvdHRsZXxlbnwwfHx8fDE3NzAyNDIzMjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+            "imageHint": "serum bottle"
+        }
+    ]
+}
