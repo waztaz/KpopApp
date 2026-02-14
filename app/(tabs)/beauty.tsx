@@ -1,32 +1,57 @@
-import { ScrollView, Text, View } from 'react-native';
+import { PostCard } from '@/components/posts/PostCard';
+import { seedArticles } from '@/lib/articles-seed-data';
+import { useCollection } from '@/lib/firebase/useCollection';
+import { Article } from '@/lib/types';
+import React, { useMemo } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { TrendCard } from '../../components/Beauty/TrendCard';
 
-export default function BeautyScreen() {
+export default function BeautyTab() {
+    const { data: dynamicArticles, loading } = useCollection<Article>(
+        'articles',
+        (ref) => ref.where('category', '==', 'K-Beauty Trend')
+    );
+
+    const beautyArticles = useMemo(() => {
+        if (!loading && dynamicArticles.length > 0) {
+            return dynamicArticles;
+        }
+        return seedArticles.filter(a => a.category === 'K-Beauty Trend');
+    }, [dynamicArticles, loading]);
+
     return (
-        <SafeAreaView className="flex-1 bg-white">
-            <View className="px-4 py-3 border-b border-gray-100">
-                <Text className="font-poppins-bold text-2xl text-primary">K-Beauty Trends</Text>
-            </View>
-            <ScrollView className="flex-1 p-4">
-                <Text className="font-poppins-bold text-lg mb-4 text-gray-800">Top 5 This Week</Text>
-
-                <TrendCard
-                    rank={1}
-                    title="Glass Skin Serum"
-                    description="The viral serum everyone is talking about for that dewy look."
-                />
-                <TrendCard
-                    rank={2}
-                    title="Cica Soothing Cream"
-                    description="Calms redness instantly. A must-have for sensitive skin."
-                />
-                <TrendCard
-                    rank={3}
-                    title="Water Tint Lip"
-                    description="Long-lasting natural color that doesn't smudge."
-                />
-            </ScrollView>
+        <SafeAreaView style={styles.container}>
+            <FlatList
+                data={beautyArticles}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                    <View className="px-4">
+                        <PostCard
+                            id={item.id}
+                            title={typeof item.title === 'string' ? item.title : item.title.en}
+                            excerpt={typeof item.excerpt === 'string' ? item.excerpt : item.excerpt.en}
+                            image={item.image}
+                            link={{ pathname: '/posts/[id]', params: { id: item.id, type: 'article' } }}
+                        />
+                    </View>
+                )}
+                ListHeaderComponent={() => (
+                    <Text className="text-3xl font-headline font-bold px-4 py-6 text-foreground">
+                        K-Beauty Trends
+                    </Text>
+                )}
+                contentContainerStyle={styles.contentContainer}
+            />
         </SafeAreaView>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+    },
+    contentContainer: {
+        paddingBottom: 20,
+    },
+});

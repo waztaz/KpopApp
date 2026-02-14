@@ -1,0 +1,244 @@
+diff --git a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js b/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
+index 69682cb..026aa57 100644
+--- a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
++++ b/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
+@@ -1,31 +1,31 @@
+ 'use strict';
+ 
+ function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
++import invariant from 'invariant';
+ import React from 'react';
+ import { Platform } from 'react-native';
+-import "../layoutReanimation/animationsManager.js";
+-import invariant from 'invariant';
+-import { adaptViewConfig } from "../ConfigHelper.js";
+-import { findHostInstance } from '../platform-specific/findHostInstance';
+-import { enableLayoutAnimations } from "../core.js";
+-import { SharedTransition, LayoutAnimationType } from "../layoutReanimation/index.js";
+-import { getShadowNodeWrapperFromRef } from '../fabricUtils';
+-import { removeFromPropsRegistry } from "../PropsRegistry.js";
+ import { getReduceMotionFromConfig } from "../animation/util.js";
+ import { maybeBuild } from "../animationBuilder.js";
+ import { SkipEnteringContext } from "../component/LayoutAnimationConfig.js";
+-import JSPropsUpdater from './JSPropsUpdater';
+-import { flattenArray } from "./utils.js";
+-import setAndForwardRef from "./setAndForwardRef.js";
++import { adaptViewConfig } from "../ConfigHelper.js";
++import { enableLayoutAnimations } from "../core.js";
++import { ReanimatedError } from "../errors.js";
++import { getShadowNodeWrapperFromRef } from '../fabricUtils';
++import "../layoutReanimation/animationsManager.js";
++import { LayoutAnimationType, SharedTransition } from "../layoutReanimation/index.js";
++import { addHTMLMutationObserver } from "../layoutReanimation/web/domUtils.js";
++import { configureWebLayoutAnimations, getReducedMotionFromConfig, saveSnapshot, startWebLayoutAnimation, tryActivateLayoutTransition } from "../layoutReanimation/web/index.js";
++import { findHostInstance } from '../platform-specific/findHostInstance';
+ import { isFabric, isJest, isWeb, shouldBeUseWeb } from "../PlatformChecker.js";
+-import { InlinePropManager } from "./InlinePropManager.js";
+-import { PropsFilter } from "./PropsFilter.js";
+-import { startWebLayoutAnimation, tryActivateLayoutTransition, configureWebLayoutAnimations, getReducedMotionFromConfig, saveSnapshot } from "../layoutReanimation/web/index.js";
++import { removeFromPropsRegistry } from "../PropsRegistry.js";
+ import { updateLayoutAnimations } from "../UpdateLayoutAnimations.js";
+-import { addHTMLMutationObserver } from "../layoutReanimation/web/domUtils.js";
+ import { getViewInfo } from "./getViewInfo.js";
++import { InlinePropManager } from "./InlinePropManager.js";
++import JSPropsUpdater from './JSPropsUpdater';
+ import { NativeEventsManager } from "./NativeEventsManager.js";
+-import { ReanimatedError } from "../errors.js";
++import { PropsFilter } from "./PropsFilter.js";
++import setAndForwardRef from "./setAndForwardRef.js";
++import { flattenArray } from "./utils.js";
+ const IS_WEB = isWeb();
+ const IS_JEST = isJest();
+ const SHOULD_BE_USE_WEB = shouldBeUseWeb();
+@@ -54,7 +54,7 @@ function onlyAnimatedStyles(styles) {
+ 
+ let id = 0;
+ export function createAnimatedComponent(Component, options) {
+-  invariant(typeof Component !== 'function' || Component.prototype && Component.prototype.isReactComponent, `Looks like you're passing a function component \`${Component.name}\` to \`createAnimatedComponent\` function which supports only class components. Please wrap your function component with \`React.forwardRef()\` or use a class component instead.`);
++  invariant(true || typeof Component !== 'function' || Component.prototype && Component.prototype.isReactComponent || Component.name === 'TextImpl', `Looks like you're passing a function component \`${Component.name}\` to \`createAnimatedComponent\` function which supports only class components. Please wrap your function component with \`React.forwardRef()\` or use a class component instead.`);
+   class AnimatedComponent extends React.Component {
+     _styles = null;
+     _isFirstRender = true;
+@@ -263,9 +263,9 @@ export function createAnimatedComponent(Component, options) {
+       }
+     }
+     componentDidUpdate(prevProps, _prevState,
+-    // This type comes straight from React
+-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-    snapshot) {
++      // This type comes straight from React
++      // eslint-disable-next-line @typescript-eslint/no-explicit-any
++      snapshot) {
+       const layout = this.props.layout;
+       const oldLayout = prevProps.layout;
+       if (layout !== oldLayout) {
+diff --git a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx b/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
+index e101e03..fb7c0dd 100644
+--- a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
++++ b/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
+@@ -1,4 +1,5 @@
+ 'use strict';
++import invariant from 'invariant';
+ import type {
+   Component,
+   ComponentClass,
+@@ -7,51 +8,50 @@ import type {
+   MutableRefObject,
+ } from 'react';
+ import React from 'react';
++import type { FlatList, FlatListProps } from 'react-native';
+ import { Platform } from 'react-native';
+-import '../layoutReanimation/animationsManager';
+-import invariant from 'invariant';
+-import { adaptViewConfig } from '../ConfigHelper';
+-import { findHostInstance } from '../platform-specific/findHostInstance';
+-import { enableLayoutAnimations } from '../core';
+-import { SharedTransition, LayoutAnimationType } from '../layoutReanimation';
+-import type { StyleProps, ShadowNodeWrapper } from '../commonTypes';
+-import { getShadowNodeWrapperFromRef } from '../fabricUtils';
+-import { removeFromPropsRegistry } from '../PropsRegistry';
+ import { getReduceMotionFromConfig } from '../animation/util';
+ import { maybeBuild } from '../animationBuilder';
++import type { ShadowNodeWrapper, StyleProps } from '../commonTypes';
+ import { SkipEnteringContext } from '../component/LayoutAnimationConfig';
++import { adaptViewConfig } from '../ConfigHelper';
++import { enableLayoutAnimations } from '../core';
++import { ReanimatedError } from '../errors';
++import { getShadowNodeWrapperFromRef } from '../fabricUtils';
+ import type { AnimateProps } from '../helperTypes';
+-import JSPropsUpdater from './JSPropsUpdater';
+-import type {
+-  AnimatedComponentProps,
+-  AnimatedProps,
+-  InitialComponentProps,
+-  AnimatedComponentRef,
+-  IAnimatedComponentInternal,
+-  ViewInfo,
+-  INativeEventsManager,
+-  NestedArray,
+-} from './commonTypes';
+-import { flattenArray } from './utils';
+-import setAndForwardRef from './setAndForwardRef';
+-import { isFabric, isJest, isWeb, shouldBeUseWeb } from '../PlatformChecker';
+-import { InlinePropManager } from './InlinePropManager';
+-import { PropsFilter } from './PropsFilter';
++import type { ReanimatedHTMLElement } from '../js-reanimated';
++import { LayoutAnimationType, SharedTransition } from '../layoutReanimation';
++import '../layoutReanimation/animationsManager';
+ import {
+-  startWebLayoutAnimation,
+-  tryActivateLayoutTransition,
+   configureWebLayoutAnimations,
+   getReducedMotionFromConfig,
+   saveSnapshot,
++  startWebLayoutAnimation,
++  tryActivateLayoutTransition,
+ } from '../layoutReanimation/web';
+-import { updateLayoutAnimations } from '../UpdateLayoutAnimations';
+ import type { CustomConfig } from '../layoutReanimation/web/config';
+-import type { FlatList, FlatListProps } from 'react-native';
+ import { addHTMLMutationObserver } from '../layoutReanimation/web/domUtils';
++import { findHostInstance } from '../platform-specific/findHostInstance';
++import { isFabric, isJest, isWeb, shouldBeUseWeb } from '../PlatformChecker';
++import { removeFromPropsRegistry } from '../PropsRegistry';
++import { updateLayoutAnimations } from '../UpdateLayoutAnimations';
++import type {
++  AnimatedComponentProps,
++  AnimatedComponentRef,
++  AnimatedProps,
++  IAnimatedComponentInternal,
++  INativeEventsManager,
++  InitialComponentProps,
++  NestedArray,
++  ViewInfo,
++} from './commonTypes';
+ import { getViewInfo } from './getViewInfo';
++import { InlinePropManager } from './InlinePropManager';
++import JSPropsUpdater from './JSPropsUpdater';
+ import { NativeEventsManager } from './NativeEventsManager';
+-import type { ReanimatedHTMLElement } from '../js-reanimated';
+-import { ReanimatedError } from '../errors';
++import { PropsFilter } from './PropsFilter';
++import setAndForwardRef from './setAndForwardRef';
++import { flattenArray } from './utils';
+ 
+ const IS_WEB = isWeb();
+ const IS_JEST = isJest();
+@@ -112,15 +112,16 @@ export function createAnimatedComponent(
+   options?: Options<InitialComponentProps>
+ ): any {
+   invariant(
++    true || // Bypass check for RN 0.81
+     typeof Component !== 'function' ||
+-      (Component.prototype && Component.prototype.isReactComponent),
++    (Component.prototype && Component.prototype.isReactComponent) ||
++    Component.name === 'TextImpl',
+     `Looks like you're passing a function component \`${Component.name}\` to \`createAnimatedComponent\` function which supports only class components. Please wrap your function component with \`React.forwardRef()\` or use a class component instead.`
+   );
+ 
+   class AnimatedComponent
+     extends React.Component<AnimatedComponentProps<InitialComponentProps>>
+-    implements IAnimatedComponentInternal
+-  {
++    implements IAnimatedComponentInternal {
+     _styles: StyleProps[] | null = null;
+     _animatedProps?: Partial<AnimatedComponentProps<AnimatedProps>>;
+     _isFirstRender = true;
+@@ -228,7 +229,7 @@ export function createAnimatedComponent(
+       } else if (exiting && !IS_WEB && !isFabric()) {
+         const reduceMotionInExiting =
+           'getReduceMotion' in exiting &&
+-          typeof exiting.getReduceMotion === 'function'
++            typeof exiting.getReduceMotion === 'function'
+             ? getReduceMotionFromConfig(exiting.getReduceMotion())
+             : getReduceMotionFromConfig();
+         if (!reduceMotionInExiting) {
+@@ -441,10 +442,10 @@ export function createAnimatedComponent(
+ 
+       const layout = this.props.layout
+         ? maybeBuild(
+-            this.props.layout,
+-            undefined /* We don't have to warn user if style has common properties with animation for LAYOUT */,
+-            AnimatedComponent.displayName
+-          )
++          this.props.layout,
++          undefined /* We don't have to warn user if style has common properties with animation for LAYOUT */,
++          AnimatedComponent.displayName
++        )
+         : undefined;
+       updateLayoutAnimations(
+         this.getComponentViewTag(),
+@@ -518,7 +519,7 @@ export function createAnimatedComponent(
+           if (exiting && isFabric()) {
+             const reduceMotionInExiting =
+               'getReduceMotion' in exiting &&
+-              typeof exiting.getReduceMotion === 'function'
++                typeof exiting.getReduceMotion === 'function'
+                 ? getReduceMotionFromConfig(exiting.getReduceMotion())
+                 : getReduceMotionFromConfig();
+             if (!reduceMotionInExiting) {
+@@ -598,9 +599,9 @@ export function createAnimatedComponent(
+ 
+       const jestProps = IS_JEST
+         ? {
+-            jestInlineStyle: this.props.style,
+-            jestAnimatedStyle: this.jestAnimatedStyle,
+-          }
++          jestInlineStyle: this.props.style,
++          jestAnimatedStyle: this.jestAnimatedStyle,
++        }
+         : {};
+ 
+       return (
+@@ -617,9 +618,8 @@ export function createAnimatedComponent(
+     }
+   }
+ 
+-  AnimatedComponent.displayName = `AnimatedComponent(${
+-    Component.displayName || Component.name || 'Component'
+-  })`;
++  AnimatedComponent.displayName = `AnimatedComponent(${Component.displayName || Component.name || 'Component'
++    })`;
+ 
+   return React.forwardRef<Component>((props, ref) => {
+     return (

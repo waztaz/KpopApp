@@ -1,4 +1,4 @@
-import { Timestamp } from 'firebase/firestore';
+import firestore from '@react-native-firebase/firestore';
 import { PlaceHolderImages } from './placeholder-images';
 import type { Article } from './types';
 
@@ -33,7 +33,7 @@ export const seedArticles: Article[] = [
             tw: 'K-Pop超級巨星「Starlight」正式宣布了他們備受期待的世界巡演「夢想的銀河」，此舉在全球範圍內引起了興奮的漣漪。巡演將在首爾拉開帷幕，然後前往洛杉磯、倫敦和東京等主要城市。該組合以其強大的表演和迷人的歌聲而聞名，承諾將帶來全新的曲目列表和驚人的舞台製作。他們被親切地稱為「Celestials」的全球粉絲群已經在社交媒體上表達了他們的興奮之情，門票預計將在幾分鐘内售罄。',
         },
         image: { url: kpopNews1Image.imageUrl, hint: kpopNews1Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-29T10:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-29T10:00:00Z')),
     },
     {
         id: 'seed-kpop-2',
@@ -57,7 +57,7 @@ export const seedArticles: Article[] = [
             tw: 'K-Pop業界因新女子組合「LUNA」的到來而沸騰，她們已經席捲了全世界。她們的首張專輯《First Light》取得了顯著的里程碑，在發行第一周內銷量超過五十萬張——這是首張專輯的新紀錄。該組合的主打歌《Moonbeam》也登上了國內外主要音樂排行榜的榜首。粉絲們讚揚她們清新的概念、同步的舞蹈和強大的演唱能力，預示她們將成為K-Pop的下一個大事件。',
         },
         image: { url: kpopNews2Image.imageUrl, hint: kpopNews2Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-28T09:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-28T09:00:00Z')),
     },
     {
         id: 'seed-kpop-3',
@@ -81,7 +81,7 @@ export const seedArticles: Article[] = [
             tw: "Solo歌手J.Min攜最新單曲'Eclipse'驚豔回歸音樂界。這首歌曲是一首憂鬱的R&B曲目，配有引人入勝的音樂視頻，在全球流媒體平台上佔據主導地位。在創紀錄的72小時內達到1億流媒體播放量，J.Min鞏固了自己作為全球力量的地位。粉絲們讚揚這位藝人成熟的聲音和藝術上的進化。這次回歸還包括一張新的迷你專輯'Shadows & Light'，該專輯因其抒情的深度和製作質量而備受好評。",
         },
         image: { url: kpopNews3Image.imageUrl, hint: kpopNews3Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-25T11:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-25T11:00:00Z')),
     },
     {
         id: 'seed-kbeauty-1',
@@ -105,7 +105,7 @@ export const seedArticles: Article[] = [
             tw: '對「玻璃肌」的追求繼續主導著美容界。這一K-Beauty潮流指的是獲得一種異常光滑、無毛孔、光彩照人的膚色，就像一塊玻璃。這並非關乎單一產品，而是一個多步驟的護膚方案，專注於深層補水和溫和去角質。關鍵步驟包括雙重清潔，使用保濕爽膚水，塗抹富含透明質酸和菸鹼醯胺等成分的精華液，並用滋養保濕霜鎖住所有水分。其結果是一種由內而外散發的健康、容光煥發的光澤，而非來自化妝。',
         },
         image: { url: kbeautyTrend1Image.imageUrl, hint: kbeautyTrend1Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-27T12:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-27T12:00:00Z')),
     },
     {
         id: 'seed-kbeauty-2',
@@ -129,7 +129,7 @@ export const seedArticles: Article[] = [
             tw: '發酵不僅用於食品；它在K-Beauty中是一個能增強成分功效的變革過程。在發酵過程中，微生物將分子分解成更小、更有效的形式，使皮膚更容易吸收。這個過程可以增加抗氧化劑和氨基酸的濃度，從而增強保濕、改善皮膚質地和加強皮膚屏障。流行的發酵成分包括米水、大豆和各種植物。品牌越來越多地將這些強大成分融入其配方中，提供能帶來顯著效果的產品。',
         },
         image: { url: kbeautyTrend2Image.imageUrl, hint: kbeautyTrend2Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-26T15:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-26T15:00:00Z')),
     },
     {
         id: 'seed-kbeauty-3',
@@ -153,6 +153,6 @@ export const seedArticles: Article[] = [
             tw: "隨著防曬成為護膚中越來越不可或缺的一步，K-Beauty品牌正在創新，使其比以往任何時候都更容易。進入防曬棒的世界：一種固體的、類似香膏的配方，裝在旋出式管中。這些防曬棒因其便攜性和易用性而備受讚譽，可以快速、衛生地在妝容上重新塗抹，而不會弄髒。它們配方中含有對皮膚有益的成分，並提供廣譜保護，正在成為各地美容愛好者的手袋必備品。從啞光效果到水潤光澤，總有一款適合各種膚質的防曬棒。",
         },
         image: { url: kbeautyTrend3Image.imageUrl, hint: kbeautyTrend3Image.imageHint },
-        createdAt: new Timestamp(Math.floor(new Date('2024-07-24T14:00:00Z').getTime() / 1000), 0),
+        createdAt: firestore.Timestamp.fromDate(new Date('2024-07-24T14:00:00Z')),
     },
 ];

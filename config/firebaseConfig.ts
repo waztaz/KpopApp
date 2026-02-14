@@ -1,23 +1,12 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getDatabase } from 'firebase/database';
+import auth from '@react-native-firebase/auth';
+import database from '@react-native-firebase/database';
+import firestore from '@react-native-firebase/firestore';
 
-// TODO: Replace with your actual Firebase project configuration
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT_ID.firebasedatabase.app",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
+// Native Firebase is auto-initialized by the native modules.
+// We just export the instances for use in the app.
 
-const app = initializeApp(firebaseConfig);
+const authInstance = auth();
+const db = firestore();
+const rtdb = database();
 
-export const auth = getAuth(app);
-export const db = getFirestore(app); // For User Profiles
-export const rtdb = getDatabase(app); // For Melon Patch realtime chat
-
-export default app;
+export { authInstance as auth, db, rtdb };
