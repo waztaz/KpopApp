@@ -1,6 +1,8 @@
 import { useAuth } from '@/components/auth/AuthContext';
+import { FeaturedPartnerCard } from '@/components/ui/FeaturedPartnerCard';
 import { db } from '@/config/firebaseConfig';
 import { useCollection } from '@/lib/firebase/useCollection';
+import { openTrackedLink } from '@/lib/tracking';
 import { Article, Comment, UserPost } from '@/lib/types';
 import firestore from '@react-native-firebase/firestore';
 import { formatDistanceToNow } from 'date-fns';
@@ -150,6 +152,32 @@ export default function PostDetailScreen() {
                         <Text className="font-body text-base text-gray-800 leading-6 mb-8">
                             {getContent()}
                         </Text>
+
+                        {isArticle(post) && post.partnerLinks && post.partnerLinks.length > 0 && (
+                            <View className="mb-8 mt-2 pt-6 border-t border-gray-100">
+                                <Text className="font-headline font-bold text-lg mb-4">Partner Offers</Text>
+                                {post.partnerLinks.map((link, idx) => (
+                                    <FeaturedPartnerCard
+                                        key={idx}
+                                        title={link.title}
+                                        onPress={() => openTrackedLink(link.url, 'post', 'partner_offers')}
+                                        badgeText={link.type === 'booking' ? 'BOOK NOW' : 'SPECIAL OFFER'}
+                                        containerClassName="mb-3"
+                                    />
+                                ))}
+                            </View>
+                        )}
+
+                        {isArticle(post) && post.mapLocations && post.mapLocations.length > 0 && (
+                            <View className="mb-8">
+                                <TouchableOpacity
+                                    onPress={() => router.push('/map')}
+                                    className="bg-gray-900 p-4 rounded-xl flex-row items-center justify-center"
+                                >
+                                    <Text className="font-semibold text-white ml-2">Open Locations in Map</Text>
+                                </TouchableOpacity>
+                            </View>
+                        )}
 
                         <Text className="font-headline font-bold text-lg mb-4">Comments</Text>
                         {comments.map((comment) => (

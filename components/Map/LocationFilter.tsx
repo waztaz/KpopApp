@@ -1,23 +1,34 @@
 import { LocationCategory } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import {
+    Activity,
+    Camera,
     Coffee,
     HeartPulse,
     Landmark,
+    Map,
+    Music,
+    Scissors,
     ShoppingBag,
     Sparkles,
+    Stethoscope,
+    Utensils,
 } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
-const categoryDetails: Record<
-    LocationCategory,
-    { icon: typeof HeartPulse; color: string; bgColor: string }
-> = {
-    'Pharmacy': { icon: HeartPulse, color: '#ef4444', bgColor: 'bg-red-50' },
-    'K-Pop Holy Lands': { icon: Landmark, color: '#3b82f6', bgColor: 'bg-blue-50' },
-    'K-Pop Haul': { icon: ShoppingBag, color: '#22c55e', bgColor: 'bg-green-50' },
-    'Food/Cafe': { icon: Coffee, color: '#eab308', bgColor: 'bg-yellow-50' },
+const categoryDetails: Record<LocationCategory, { icon: any; color: string; bgColor: string }> = {
+    'K-pop Holy Sites': { icon: Landmark, color: '#3b82f6', bgColor: 'bg-blue-50' },
+    'Tourist Place': { icon: Map, color: '#3b82f6', bgColor: 'bg-blue-50' },
     'Dermatology': { icon: Sparkles, color: '#a855f7', bgColor: 'bg-purple-50' },
+    'Pharmacy': { icon: HeartPulse, color: '#ef4444', bgColor: 'bg-red-50' },
+    'Olive Young': { icon: ShoppingBag, color: '#22c55e', bgColor: 'bg-green-50' },
+    'K-pop Goods': { icon: Music, color: '#ec4899', bgColor: 'bg-pink-50' },
+    'Photo Booth': { icon: Camera, color: '#8b5cf6', bgColor: 'bg-violet-50' },
+    'Restaurant': { icon: Utensils, color: '#f97316', bgColor: 'bg-orange-50' },
+    'Cafe': { icon: Coffee, color: '#eab308', bgColor: 'bg-yellow-50' },
+    'Hair Salon': { icon: Scissors, color: '#db2777', bgColor: 'bg-fuchsia-50' },
+    'Dance Studio': { icon: Activity, color: '#14b8a6', bgColor: 'bg-teal-50' },
+    'General Clinic': { icon: Stethoscope, color: '#06b6d4', bgColor: 'bg-cyan-50' },
 };
 
 interface LocationFilterProps {

@@ -105,6 +105,14 @@ export const seedArticles: Article[] = [
             tw: '對「玻璃肌」的追求繼續主導著美容界。這一K-Beauty潮流指的是獲得一種異常光滑、無毛孔、光彩照人的膚色，就像一塊玻璃。這並非關乎單一產品，而是一個多步驟的護膚方案，專注於深層補水和溫和去角質。關鍵步驟包括雙重清潔，使用保濕爽膚水，塗抹富含透明質酸和菸鹼醯胺等成分的精華液，並用滋養保濕霜鎖住所有水分。其結果是一種由內而外散發的健康、容光煥發的光澤，而非來自化妝。',
         },
         image: { url: kbeautyTrend1Image.imageUrl, hint: kbeautyTrend1Image.imageHint },
+        mapLocations: ['4'], // Theme Dermatology mock location
+        partnerLinks: [
+            {
+                title: 'Book a Glass Skin Treatment at Theme Derm',
+                url: 'https://partner.booking.com/theme-glass-skin?ref=kpopapp',
+                type: 'booking'
+            }
+        ],
         createdAt: firestore.Timestamp.fromDate(new Date('2024-07-27T12:00:00Z')),
     },
     {

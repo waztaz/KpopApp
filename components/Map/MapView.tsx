@@ -7,11 +7,18 @@ import { LocationFilter } from './LocationFilter';
 import { LocationInfoSheet } from './LocationInfoSheet';
 
 const allCategories: LocationCategory[] = [
-    'Pharmacy',
-    'K-Pop Holy Lands',
-    'K-Pop Haul',
-    'Food/Cafe',
+    'K-pop Holy Sites',
+    'Tourist Place',
     'Dermatology',
+    'Pharmacy',
+    'Olive Young',
+    'K-pop Goods',
+    'Photo Booth',
+    'Restaurant',
+    'Cafe',
+    'Hair Salon',
+    'Dance Studio',
+    'General Clinic',
 ];
 
 const INITIAL_REGION = {
